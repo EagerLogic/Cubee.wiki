@@ -11,7 +11,7 @@ The following code can be goes in the GWT EntryPoint's onModuleLoad() method.
 
     public void onModuleLoad() {
         // creating the CubeePanel
-        cp = new CubeePanel();
+        CubeePanel cp = new CubeePanel();
         RootPanel.get().getElement().appendChild(cp.getElement());
 		
         // creating a label
