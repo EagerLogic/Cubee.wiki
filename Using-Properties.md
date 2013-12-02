@@ -18,7 +18,7 @@ You can add change listeners for a property. In this case, the change listener's
     label.boundsWidthProperty().addChangeListener(new IChangeListener {
     
         @Override
-        public void onChanged() {
+        public void onChanged(Object sender) {
             // TODO do something with the new value
             System.out.println(label.boundsWidthProperty().get());
         }
