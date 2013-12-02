@@ -11,7 +11,7 @@ The following code can be goes in the GWT EntryPoint's onModuleLoad() method.
 
     public void onModuleLoad() {
         // adding cubee panel to the root
-	RootPanel.get().getElement().appendChild(CubeePanel.getInstance().getElement());
+        RootPanel.get().getElement().appendChild(CubeePanel.getInstance().getElement());
 		
         // creating a label
         Label lblHello = new Label();
