@@ -62,4 +62,24 @@ To show you how to use Expressions, let's assume that we want to create a panel,
     // bind the height of the panel to the width of the panel to be always equal
     rectPanel.heightProperty().bind(rectPanel.widthProperty());
 
+## Bidirectional bind
+There are some situations when you want to synchronize 2 property which can be changed.
+You can use bidirectional bind for this. 
+
+Using bidirectional bind allows you to bind 2 property the way that any of them can be changed from outside, and it's change is reflected to the another property.
+
+For example, if you want to create two textbox, and you want that if you type in any of that, than the other textbox's text will follow it's changes, than you can use bidirectional bind like this:
+
+    RootPanel.get().getElement().appendChild(CubeePanel.getInstance().getElement());
+
+    VBox root = new VBox();
+    CubeePanel.getInstance().setRootComponent(root);
+
+    TextBox tb1 = new TextBox();
+    root.getChildren().add(tb1);
+
+    TextBox tb2 = new TextBox();
+    root.getChildren().add(tb2);
+
+    tb1.textProperty().bidirectionalBind(tb2.textProperty());
 
