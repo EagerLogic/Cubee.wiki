@@ -1,5 +1,7 @@
 In this example we are creating a simple menu item which changes it's background when the mouse over the menu item.
 
+If you want to create a new component, you can extend AComponent or AUserControl.
+
 Code:
 
     public final class MenuItem extends AUserControl {
