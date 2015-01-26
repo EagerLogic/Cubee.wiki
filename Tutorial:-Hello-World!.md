@@ -1,23 +1,37 @@
 In this tutorial we are creating a very simple Cubee UI which is the well-known Hello World!
 
-First of all, we need to create a CubeePanel instance, and place it in the DOM. The CubeePanel is basically a div element which allways fills the entire browser.
+First of all we need to create our HTML page which contains the DIV element for Cubee.
 
-After that we need to create a Label component and set it's textProperty to "Hello Cubee!".
+    <!DOCTYPE html>
+    <html style="width: 100%; height: 100%; margin: 0px; padding: 0px;">
+        <head>
+            <script type="text/javascript"  src="/HelloCubee/HelloCubee.nocache.js"></script>
+        </head>
+        <body style="width: 100%; height: 100%; margin: 0px; padding: 0px;">
+            <iframe src="javascript:''" id="__gwt_historyFrame" style="width:0;height:0;border:0;display:none"></iframe>
+		<!-- Cubee will render in this container -->
+		<div id="main-container" style="width: 100%; height: 100%;"></div>
+        </body>
+    </html>
 
-And finally we need to set this label as the root component of the CubeePanel.
+Next we need to create a CubeePanel instance which is associated with the "main-container" div. The CubeePanel instance will be the root of all the Cubee components. We can do it in the MainEntryPoint's onModuleLoad() method.
 
-The following code can be goes in the GWT EntryPoint's onModuleLoad() method.
+    public class MainEntryPoint implements EntryPoint {
 
+	@Override
+	public void onModuleLoad() {
+		DivElement divElement = (DivElement.as(RootPanel.get("main-container").getElement()));
+		CubeePanel cp = new CubeePanel(divElement);
 
-    public void onModuleLoad() {
-        // adding cubee panel to the root
-        RootPanel.get().getElement().appendChild(CubeePanel.getInstance().getElement());
-		
-        // creating a label
-        Label lblHello = new Label();
-        lblHello.textProperty().set("Hello Cubee!");
-		
-        // adding label as the child of the CubeePanel
-        CubeePanel.getInstance().setRootComponent(lblHello);
+		Panel root = new Panel();
+		root.widthProperty().bind(cp.clientWidthProperty());
+		root.heightProperty().bind(cp.clientHeightProperty());
+		cp.setRootComponent(root);
+
+		Label lbl = new Label();
+		lbl.textProperty().set("Hello!!!");
+		root.getChildren().add(lbl);
+	}
+
     }
 
