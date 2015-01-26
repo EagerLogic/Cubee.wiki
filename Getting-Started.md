@@ -7,7 +7,7 @@ Cubee uses the Maven build system, so if you had a GWT Maven you can add Cubee s
     <dependency>
         <groupId>com.eagerlogic.cubee</groupId>
         <artifactId>cubee</artifactId>
-        <version>0.2</version>
+        <version>0.3</version>
     </dependency>
 
 ## Ant 
