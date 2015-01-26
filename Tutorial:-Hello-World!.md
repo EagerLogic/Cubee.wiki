@@ -9,6 +9,7 @@ First of all we need to create our HTML page which contains the DIV element for 
         </head>
         <body style="width: 100%; height: 100%; margin: 0px; padding: 0px;">
             <iframe src="javascript:''" id="__gwt_historyFrame" style="width:0;height:0;border:0;display:none"></iframe>
+
 		<!-- Cubee will render in this container -->
 		<div id="main-container" style="width: 100%; height: 100%;"></div>
         </body>
